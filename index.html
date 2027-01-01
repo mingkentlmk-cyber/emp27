@@ -7,7 +7,7 @@
 <title>2027 马来西亚节日素材库</title>
 <style>
 /* 01 · Design tokens and base rules */
-:root{color-scheme:light;--control-radius:13px;--date-radius:9px;--panel-radius:17px;--bg:#f4f4f5;--panel:#fff;--ink:#17191c;--muted:#686c73;--line:#e0e1e4;--soft:#eff0f2;--primary:#2d3036;--primary-bg:#e7e8eb;--primary-text:#fff;--hover:#edeef0;--placeholder:#f1f1f3;--ghost:#9a9ca3;--brand-gold:#8f6c37;--gold-line:#cfb98e;--shadow:0 4px 16px rgba(20,20,25,.05);--backdrop:rgba(8,9,11,.84)}
+:root{color-scheme:light;--check-radius:6px;--date-radius:7px;--control-radius:12px;--panel-radius:18px;--bg:#f4f4f5;--panel:#fff;--ink:#17191c;--muted:#686c73;--line:#e0e1e4;--soft:#eff0f2;--primary:#2d3036;--primary-bg:#e7e8eb;--primary-text:#fff;--hover:#edeef0;--placeholder:#f1f1f3;--ghost:#9a9ca3;--brand-gold:#8f6c37;--gold-line:#cfb98e;--shadow:0 4px 16px rgba(20,20,25,.05);--backdrop:rgba(8,9,11,.84)}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#111215;--panel:#191b1f;--ink:#f0f0f2;--muted:#aeb0b8;--line:#303239;--soft:#23252a;--primary:#efeff2;--primary-bg:#303239;--primary-text:#16171b;--hover:#2a2c31;--placeholder:#24262b;--ghost:#8e929d;--brand-gold:#d8b879;--gold-line:#67563e;--shadow:0 5px 20px rgba(0,0,0,.22);--backdrop:rgba(0,0,0,.88)}
 *{box-sizing:border-box}
 html{scroll-padding-top:var(--sticky-offset,300px);touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -20,13 +20,14 @@ button:disabled{cursor:not-allowed;opacity:.48}
 button{transition:background-color .14s,color .14s,border-color .14s}
 [hidden]{display:none!important}
 .mode,.arrow,.calendar-action,.pill,.btn,.small-action,.close,.preview-arrow,.guide-close,.festival-nav button,.batch-select{border-radius:var(--control-radius)}
+:where(button,select,.asset-select input,.panel,.asset,.poster,.festival-shell,.guide-tip,.guide-focus,.guide-pulse,.preview,.editor-dialog,.language-menu){corner-shape:superellipse(1.3)}
 
 /* 02 · Sticky header and calendar */
 .sticky{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--gold-line);box-shadow:var(--shadow);overflow:hidden}
 .sticky-inner{max-width:1120px;margin:0 auto;padding:10px 22px 10px;position:relative}
 .topline{display:flex;justify-content:space-between;align-items:center;gap:12px;height:57px;padding-bottom:9px;margin-bottom:8px;position:relative}
 .topline:after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:100vw;height:1px;background:var(--gold-line);opacity:.8;pointer-events:none}
-.brand-reset{padding:0;border:0;background:transparent;flex-shrink:0;display:block;line-height:0}
+.brand-reset{padding:0;border:0;background:transparent;flex-shrink:0;display:block;line-height:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .brand-logo{width:125px;height:47px;display:block;object-fit:contain;border:0;background:transparent;padding:0;mix-blend-mode:multiply}
 :root[data-theme="dark"] .brand-logo{mix-blend-mode:normal}
 .top-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
@@ -108,8 +109,8 @@ main{max-width:1120px;margin:0 auto;padding:20px 22px 40px}
 .festival-shell .pill.active{border-color:var(--festival-accent,var(--primary));color:var(--festival-accent,var(--primary))}
 .panel-header span{font-size:11px;color:var(--muted)}
 .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:auto}
-.asset{border:1px solid var(--festival-line,var(--line));border-radius:14px;min-width:0;padding:7px;display:flex;flex-direction:column;gap:8px;background:var(--festival-card,var(--panel))}
-.poster{width:100%;aspect-ratio:9/16;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;border:1px solid var(--line);border-radius:var(--control-radius);background:var(--festival-bg,var(--placeholder));color:var(--ghost);padding:0;position:relative;gap:8px}
+.asset{border:1px solid var(--festival-line,var(--line));border-radius:16px;min-width:0;padding:7px;display:flex;flex-direction:column;gap:8px;background:var(--festival-card,var(--panel))}
+.poster{width:100%;aspect-ratio:9/16;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:var(--festival-bg,var(--placeholder));color:var(--ghost);padding:0;position:relative;gap:8px}
 button.poster:hover{filter:brightness(.96)}
 .poster img{width:100%;height:100%;display:block;object-fit:contain;user-select:none;-webkit-user-drag:none}
 .placeholder-icon.ui-icon{width:34px;height:34px;opacity:.85}
@@ -127,9 +128,18 @@ button.poster:hover{filter:brightness(.96)}
 .gallery-tools .small-action{width:102px;height:42px;padding:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .small-action{min-height:40px;border:1px solid var(--line);background:var(--panel);font-size:12px;font-weight:650;padding:5px 8px}
 .small-action:hover{background:var(--hover)}
-.asset-select{display:flex;align-items:center;gap:5px;font-weight:700;min-width:0;cursor:pointer}
-.asset-select input{accent-color:var(--festival-accent,var(--primary));width:21px;height:21px;margin:0;flex:0 0 21px}
-.asset-select input:disabled{cursor:not-allowed}
+.asset-select{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:center;column-gap:8px;height:100%;min-width:0;border-radius:var(--check-radius);cursor:pointer;touch-action:manipulation}
+.asset-select input,.asset-check{grid-area:1/1;justify-self:center}
+.asset-select input{-webkit-appearance:none;appearance:none;width:20px;height:20px;margin:0;border:1.5px solid var(--muted);border-radius:var(--check-radius);background:transparent;cursor:inherit}
+.asset-select input:checked{background:var(--festival-accent,var(--primary));border-color:transparent}
+.asset-select input:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.asset-select input:disabled{cursor:not-allowed;opacity:.6}
+.asset-check.ui-icon{visibility:hidden;position:relative;width:16px;height:16px;color:var(--primary-text);stroke-width:2}
+.asset-select input:checked+.asset-check{visibility:visible}
+@media(forced-colors:active){
+  .asset-select input,.asset-select input:checked{-webkit-appearance:checkbox;appearance:auto;background:revert;border:revert}
+  .asset-check.ui-icon{display:none}
+}
 .asset.selected{outline:2px solid var(--festival-accent,var(--primary));outline-offset:-2px}
 .asset-name .asset-select span{color:var(--ink);font-size:12px;font-weight:650;overflow:hidden;text-overflow:ellipsis}
 
@@ -161,22 +171,30 @@ button.poster:hover{filter:brightness(.96)}
 .preview-meta{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:10px;flex-shrink:0}
 
 /* 06 · Basic and advanced tutorials */
-.guide{position:fixed;inset:0;z-index:80;overflow:hidden;touch-action:none;overscroll-behavior:contain}
-.guide-focus{position:absolute;border:2px solid #d9b45e;border-radius:12px;box-shadow:0 0 0 200vmax rgba(8,9,12,.72),0 0 18px rgba(217,180,94,.55);pointer-events:none}
+.guide{--guide-dim:rgba(8,9,12,.60);position:fixed;inset:0;z-index:80;overflow:hidden;touch-action:none;overscroll-behavior:contain}
+.guide-focus{position:absolute;border-radius:calc(var(--control-radius) + 4px)}
+.guide .guide-focus{box-shadow:0 0 0 200vmax var(--guide-dim);pointer-events:auto}
 .guide-pulses{position:absolute;inset:0;z-index:1;pointer-events:none}
-.guide-pulse{position:absolute;border:2px solid #e0b95b;border-radius:var(--control-radius);pointer-events:none;animation:onboard-breathe 1.6s ease-in-out infinite}
+.guide-pulse{position:absolute;border:1px solid var(--brand-gold);animation:guide-hint .85s ease-in-out 1}
+@keyframes guide-hint{50%{box-shadow:0 0 0 2px rgba(211,168,83,.16),0 0 6px rgba(211,168,83,.22)}}
 .guide-tip{z-index:2;position:absolute;width:min(320px,calc(100% - 24px));background:var(--panel);color:var(--ink);border:1px solid var(--gold-line);border-radius:var(--panel-radius);padding:12px 14px;box-shadow:0 10px 32px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:8px;touch-action:manipulation}
 .guide-tip-head,.guide-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .guide-step{color:var(--brand-gold);font-size:11px;font-weight:750;font-variant-numeric:tabular-nums}
 .guide-close{background:transparent;color:var(--muted);border:1px solid var(--line);width:44px;height:44px;font-size:22px;line-height:1}
 .guide-close:hover{background:var(--hover)}
-.guide-title{font-size:17px;line-height:1.25;margin:0;font-weight:760}
-.guide-actions .btn{flex:1;min-width:0;padding:8px 5px;white-space:normal;overflow-wrap:anywhere}
-.guide.choosing{background:rgba(8,9,12,.72)}
-.guide-topics{display:grid;grid-template-columns:1fr;gap:7px;max-height:54vh;max-height:54dvh;overflow:auto;touch-action:pan-y}
+.guide-title{font-size:17px;line-height:1.3;margin:0;font-weight:760;text-wrap:balance}
+.guide-actions .btn{flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere}
+#guideBack{color:var(--muted)}
+#guideAdvanced{color:var(--brand-gold);border-color:var(--gold-line)}
+#guideNext{display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;font-weight:750;border-color:var(--primary)}
+#guideNext .ui-icon{width:18px;height:18px}
+#guideNext[data-forward="true"]{animation:guide-continue 2.2s ease-in-out infinite}
+#guideNext[data-remind="true"]{outline:2px solid #c8a361;outline-offset:2px}
+@keyframes guide-continue{50%{box-shadow:0 0 0 3px rgba(212,171,87,.32),0 0 12px rgba(212,171,87,.26)}}
+.guide.choosing{background:var(--guide-dim)}
+.guide-topics{display:grid;grid-template-columns:1fr;gap:7px;max-height:54vh;max-height:min(54dvh,100dvh - 190px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
 .guide-topic{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:0 12px;min-height:44px;white-space:normal;line-height:1.3}
 .guide-topic .ui-icon{width:20px;height:20px;color:var(--muted)}
-.guide-actions #guideAdvanced{color:var(--brand-gold);border-color:var(--gold-line)}
 
 /* 07 · Calendar editor */
 .editor-dialog{width:min(480px,100%);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;background:var(--panel);border:1px solid var(--gold-line);border-radius:var(--panel-radius);padding:16px;box-shadow:0 16px 55px rgba(0,0,0,.28)}
@@ -190,15 +208,24 @@ button.poster:hover{filter:brightness(.96)}
 .editor-dialog summary{cursor:pointer;color:var(--muted);font-size:12px;font-weight:650}
 .editor-actions{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
 .editor-actions .btn{padding:10px 15px}
+.editor-note{font-size:11px;line-height:1.4;text-align:center;color:var(--muted);margin:0}
 .editor-error{font-size:12px;color:#c94747;min-height:0;overflow-wrap:anywhere}
 :root[data-theme="dark"] .editor-error{color:#ff9090}
-.editor-color{display:flex;gap:8px;align-items:center}
-.editor-color select{flex:1}
-.color-swatch{width:28px;height:28px;border:1px solid var(--line);border-radius:6px;flex:none}
+.editor-palette{border:0;min-width:0;padding:0;margin:0}
+.editor-palette legend{padding:0;font-size:12px;font-weight:650}
+.swatch-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:2px -4px 0}
+.swatch-choice{position:relative;min-width:0;height:48px;padding:4px;cursor:pointer;touch-action:manipulation}
+.swatch-choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;touch-action:manipulation}
+.color-swatch{display:grid;place-items:center;height:100%;border-radius:10px;background:var(--swatch-light);box-shadow:inset 0 0 0 1px rgba(0,0,0,.07);color:#14161b;pointer-events:none}
+:root[data-theme="dark"] .color-swatch{background:var(--swatch-dark)}
+.color-swatch .ui-icon{visibility:hidden;width:22px;height:22px;stroke-width:2.4}
+.swatch-choice input:checked+.color-swatch{outline:2px solid var(--ink);outline-offset:1px}
+.swatch-choice input:checked+.color-swatch .ui-icon{visibility:visible}
+.swatch-choice input:focus-visible+.color-swatch{outline:3px solid var(--brand-gold);outline-offset:1px}
 
 /* 08 · First-visit guidance */
 .onboard{position:fixed;inset:0;z-index:90;overflow:hidden;touch-action:none;overscroll-behavior:contain}
-.onboard .guide-focus{border:0;box-shadow:0 0 0 200vmax rgba(0,0,0,.5)}
+.onboard .guide-focus{pointer-events:none;box-shadow:0 0 0 200vmax rgba(0,0,0,.5)}
 .onboard-trigger{position:absolute;z-index:2;border:2px solid #e0b95b;border-radius:var(--control-radius);background:transparent;cursor:pointer;color:transparent;animation:onboard-breathe 1.6s ease-in-out infinite}
 .onboard-trigger:focus-visible{outline:2px solid #f9d681;outline-offset:4px}
 .onboard-language{position:absolute;z-index:2;background:transparent;border:0;border-radius:var(--control-radius);padding:0;cursor:pointer}
@@ -310,18 +337,22 @@ button.poster:hover{filter:brightness(.96)}
 </div>
 <!-- Calendar editor -->
 <div class="overlay" id="editorOverlay" hidden>
-  <section class="editor-dialog" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+  <section class="editor-dialog" id="editorDialog" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
     <div class="editor-head"><h2 id="editorTitle"></h2><button type="button" class="close" id="editorClose" aria-label="关闭"></button></div>
     <p id="editorDate" class="editor-date"></p>
     <form id="editorForm" class="editor-fields" novalidate>
       <label class="editor-field"><span id="editorEventLabel"></span><select id="editorEvent"></select></label>
       <label class="editor-field"><span id="editorZhLabel"></span><input id="editorZh" maxlength="100" required></label>
       <label class="editor-field"><span id="editorEnLabel"></span><input id="editorEn" maxlength="120" required></label>
-      <label class="editor-field"><span id="editorHueLabel"></span><span class="editor-color"><select id="editorHue"></select><span class="color-swatch" id="editorSwatch"></span></span></label>
+      <fieldset class="editor-palette">
+        <legend id="editorHueLabel"></legend>
+        <div class="swatch-grid" id="editorHue"></div>
+      </fieldset>
       <details id="editorAssets"><summary id="editorAssetLabel"></summary><div class="editor-source-list" id="editorSourceList"></div></details>
       <div id="editorError" class="editor-error" role="alert"></div>
       <div class="editor-actions"><button type="button" class="btn" id="editorDelete"></button>
       <button type="submit" class="btn primary" id="editorSave"></button></div>
+      <p class="editor-note" id="editorNote"></p>
     </form>
   </section>
 </div>
@@ -342,20 +373,22 @@ button.poster:hover{filter:brightness(.96)}
   <div class="guide-focus" id="guideFocus" aria-hidden="true"></div>
   <div class="guide-pulses" id="guidePulses" aria-hidden="true"></div>
   <section class="guide-tip" id="guideTip" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
-    <div class="guide-tip-head"><span class="guide-step" id="guideStep"></span><button class="guide-close" type="button" id="guideClose" aria-label="关闭教学"></button></div>
-    <h2 class="guide-title" id="guideTitle"></h2>
+    <div class="guide-tip-head"><span class="guide-step" id="guideStep" role="status"></span><button class="guide-close" type="button" id="guideClose" aria-label="关闭教学"></button></div>
+    <h2 class="guide-title" id="guideTitle" aria-live="polite"></h2>
     <div class="guide-topics" id="guideTopics" role="group" aria-label="进阶教学分类" hidden></div>
-    <div class="guide-actions"><button type="button" class="btn" id="guideBack"></button>
+    <div class="guide-actions">
+      <button type="button" class="btn" id="guideBack" hidden></button>
       <button type="button" class="btn" id="guideAdvanced" hidden></button>
-      <button type="button" class="btn primary" id="guideNext"></button></div>
+      <button type="button" class="btn primary" id="guideNext"></button>
+    </div>
   </section>
 </div>
 <!-- Built-in calendar data: six empty poster slots are generated for each festival. -->
 <script type="application/json" id="eventData">
 [
 {"id":0,"m":1,"d":1,"n":"元旦","en":"New Year’s Day","zh":"新年快乐！新的一年，迎接更多精彩。","english":"Happy New Year! A New Year, A Brighter Tomorrow.","special":false,"hue":"gold"},
-{"id":35,"m":1,"d":15,"n":"印度丰收节 Pongal","en":"Thai Pongal","zh":"丰收喜乐，愿新的一年幸福丰盛。","english":"Happy Pongal! Wishing You Joy and Abundance.","ms":"","range":"","special":false,"hue":"saffron"},
-{"id":36,"m":1,"d":22,"n":"大宝森节","en":"Thaipusam","zh":"大宝森节，愿平安与祝福常伴。","english":"Wishing You a Peaceful Thaipusam.","ms":"","range":"","special":false,"hue":"saffron"},
+{"id":35,"m":1,"d":15,"n":"印度丰收节 Pongal","en":"Thai Pongal","zh":"丰收喜乐，愿新的一年幸福丰盛。","english":"Happy Pongal! Wishing You Joy and Abundance.","ms":"","range":"","special":false,"hue":"orange"},
+{"id":36,"m":1,"d":22,"n":"大宝森节","en":"Thaipusam","zh":"大宝森节，愿平安与祝福常伴。","english":"Wishing You a Peaceful Thaipusam.","ms":"","range":"","special":false,"hue":"orange"},
 {"id":37,"m":1,"d":31,"n":"南方小年・年前准备","en":"Pre-Lunar New Year","zh":"辞旧迎新，整理好心情迎接新年。","english":"Prepare for a Joyful Lunar New Year.","ms":"","range":"","special":true,"hue":"red"},
 {"id":38,"m":2,"d":1,"n":"联邦直辖区日","en":"Federal Territory Day","zh":"共庆联邦直辖区日，携手向前。","english":"Happy Federal Territory Day!","ms":"Selamat Hari Wilayah Persekutuan.","range":"","special":false,"hue":"blue"},
 {"id":39,"m":2,"d":4,"n":"立春","en":"Beginning of Spring","zh":"立春纳福，愿新岁万事顺意。","english":"Welcome Spring with Joy and Hope.","ms":"","range":"","special":false,"hue":"red"},
@@ -371,71 +404,89 @@ button.poster:hover{filter:brightness(.96)}
 {"id":44,"m":3,"d":9,"n":"开斋节前夕","en":"Hari Raya Eve","zh":"祝愿佳节团圆，阖家平安。","english":"Wishing You a Peaceful and Joyful Hari Raya Eve.","ms":"Selamat menyambut Hari Raya Aidilfitri.","range":"9日*","special":false,"hue":"teal"},
 {"id":6,"m":3,"d":10,"n":"开斋节第一天","en":"Hari Raya Aidilfitri","zh":"开斋节快乐！衷心祝愿平安、幸福与团圆。","english":"Wishing You Peace, Happiness and Togetherness.","ms":"Selamat Hari Raya Aidilfitri. Maaf Zahir dan Batin.","range":"10日*","special":false,"hue":"teal"},
 {"id":45,"m":3,"d":11,"n":"开斋节第二天","en":"Hari Raya Aidilfitri Day 2","zh":"佳节团圆，祝家人朋友幸福安康。","english":"Wishing You and Your Loved Ones Joy and Peace.","ms":"Selamat Hari Raya Aidilfitri. Maaf Zahir dan Batin.","range":"11日*","special":false,"hue":"teal"},
-{"id":46,"m":3,"d":26,"n":"耶稣受难日","en":"Good Friday","zh":"愿静思、平安与希望常伴。","english":"Wishing You a Peaceful Good Friday.","ms":"","range":"","special":false,"hue":"slate"},
-{"id":47,"m":3,"d":28,"n":"复活节","en":"Easter Sunday","zh":"愿希望、和平与喜悦常伴。","english":"Happy Easter! Wishing You Hope and Peace.","ms":"","range":"","special":false,"hue":"lemon"},
+{"id":46,"m":3,"d":26,"n":"耶稣受难日","en":"Good Friday","zh":"愿静思、平安与希望常伴。","english":"Wishing You a Peaceful Good Friday.","ms":"","range":"","special":false,"hue":"violet"},
+{"id":47,"m":3,"d":28,"n":"复活节","en":"Easter Sunday","zh":"愿希望、和平与喜悦常伴。","english":"Happy Easter! Wishing You Hope and Peace.","ms":"","range":"","special":false,"hue":"gold"},
 {"id":23,"m":4,"d":1,"n":"愚人节","en":"April Fool’s Day","zh":"今天多一点惊喜，多一点欢乐！","english":"Happy April Fool's Day! A Little Fun Goes a Long Way.","ms":"","range":"","special":true,"hue":"orange"},
-{"id":48,"m":4,"d":5,"n":"清明节","en":"Qingming Festival","zh":"慎终追远，愿亲人安好，思念长存。","english":"May We Remember Our Loved Ones with Peace and Respect.","ms":"","range":"","special":false,"hue":"sage"},
-{"id":49,"m":4,"d":14,"n":"泰米尔新年","en":"Puthandu","zh":"泰米尔新年快乐，愿新岁平安幸福。","english":"Happy Tamil New Year! Wishing You Joy and Peace.","ms":"","range":"","special":false,"hue":"saffron"},
+{"id":48,"m":4,"d":5,"n":"清明节","en":"Qingming Festival","zh":"慎终追远，愿亲人安好，思念长存。","english":"May We Remember Our Loved Ones with Peace and Respect.","ms":"","range":"","special":false,"hue":"green"},
+{"id":49,"m":4,"d":14,"n":"泰米尔新年","en":"Puthandu","zh":"泰米尔新年快乐，愿新岁平安幸福。","english":"Happy Tamil New Year! Wishing You Joy and Peace.","ms":"","range":"","special":false,"hue":"orange"},
 {"id":50,"m":4,"d":22,"n":"世界地球日","en":"Earth Day","zh":"爱护地球，让美好继续。","english":"Love Our Planet. Make Every Day Count.","ms":"","range":"","special":true,"hue":"green"},
-{"id":51,"m":4,"d":29,"n":"妈祖诞・天后圣母","en":"Mazu's Birthday","zh":"愿平安顺遂，行旅安康。","english":"Wishing You Peace and Safe Journeys.","ms":"","range":"","special":false,"hue":"sand"},
-{"id":7,"m":5,"d":1,"n":"劳动节","en":"Labour Day","zh":"劳动节快乐！每一份付出，都值得肯定。","english":"Happy Labour Day! Every Effort Deserves Recognition.","special":false,"hue":"navy"},
-{"id":8,"m":5,"d":9,"n":"母亲节","en":"Mother’s Day","zh":"母亲节快乐！愿所有妈妈健康、幸福、快乐。","english":"Happy Mother's Day! With Love and Gratitude to Every Mother.","special":false,"hue":"rose"},
-{"id":52,"m":5,"d":16,"n":"马来西亚教师节","en":"Teachers’ Day","zh":"感谢每一份教诲，致敬辛勤的老师。","english":"Happy Teachers' Day! Thank You for Your Guidance.","ms":"Selamat Hari Guru!","range":"","special":false,"hue":"mint"},
-{"id":9,"m":5,"d":20,"n":"卫塞节","en":"Wesak Day","zh":"卫塞节吉祥！愿平安与善意常伴左右。","english":"Happy Wesak Day! May Peace and Kindness Be with You.","special":false,"hue":"sage"},
+{"id":51,"m":4,"d":29,"n":"妈祖诞・天后圣母","en":"Mazu's Birthday","zh":"愿平安顺遂，行旅安康。","english":"Wishing You Peace and Safe Journeys.","ms":"","range":"","special":false,"hue":"gold"},
+{"id":7,"m":5,"d":1,"n":"劳动节","en":"Labour Day","zh":"劳动节快乐！每一份付出，都值得肯定。","english":"Happy Labour Day! Every Effort Deserves Recognition.","special":false,"hue":"blue"},
+{"id":8,"m":5,"d":9,"n":"母亲节","en":"Mother’s Day","zh":"母亲节快乐！愿所有妈妈健康、幸福、快乐。","english":"Happy Mother's Day! With Love and Gratitude to Every Mother.","special":false,"hue":"pink"},
+{"id":52,"m":5,"d":16,"n":"马来西亚教师节","en":"Teachers’ Day","zh":"感谢每一份教诲，致敬辛勤的老师。","english":"Happy Teachers' Day! Thank You for Your Guidance.","ms":"Selamat Hari Guru!","range":"","special":false,"hue":"teal"},
+{"id":9,"m":5,"d":20,"n":"卫塞节","en":"Wesak Day","zh":"卫塞节吉祥！愿平安与善意常伴左右。","english":"Happy Wesak Day! May Peace and Kindness Be with You.","special":false,"hue":"green"},
 {"id":24,"m":5,"d":20,"n":"520 表白日","en":"520 Love Day","zh":"把心意说出口，让爱不留遗憾。","english":"Say It with Love. Make Today Special.","ms":"","range":"","special":true,"hue":"pink"},
-{"id":10,"m":5,"d":30,"n":"沙巴丰收节","en":"Kaamatan","zh":"共享丰收的喜悦！","english":"Celebrating Unity and Abundance.","ms":"Kotobian Tadau Tagazo do Kaamatan.","range":"30–31日","special":false,"hue":"saffron"},
+{"id":10,"m":5,"d":30,"n":"沙巴丰收节","en":"Kaamatan","zh":"共享丰收的喜悦！","english":"Celebrating Unity and Abundance.","ms":"Kotobian Tadau Tagazo do Kaamatan.","range":"30–31日","special":false,"hue":"orange"},
 {"id":11,"m":6,"d":1,"n":"砂拉越达雅节","en":"Gawai Dayak","zh":"愿幸福与丰盛常伴！","english":"Happy Gawai Dayak!","ms":"Selamat Hari Gawai! Gayu Guru Gerai Nyamai.","range":"1–2日","special":false,"hue":"orange"},
 {"id":53,"m":6,"d":6,"n":"6.6 六六顺","en":"6.6 Special","zh":"六六顺，愿每一天都顺顺利利。","english":"Wishing You Smooth and Happy Days.","ms":"","range":"","special":true,"hue":"green"},
 {"id":54,"m":6,"d":7,"n":"国家元首华诞","en":"Yang di-Pertuan Agong's Birthday","zh":"恭贺国家元首华诞，祝国家安宁繁荣。","english":"Best Wishes on His Majesty's Official Birthday.","ms":"Daulat Tuanku.","range":"","special":false,"hue":"gold"},
-{"id":12,"m":6,"d":9,"n":"端午节","en":"Dragon Boat Festival","zh":"端午安康，幸福常伴。","english":"Wishing You Health and Happiness.","special":false,"hue":"sage"},
-{"id":13,"m":6,"d":20,"n":"父亲节","en":"Father’s Day","zh":"父亲节快乐！感谢一路守护与陪伴。","english":"Happy Father's Day! Thank You for Always Being There.","special":false,"hue":"navy"},
-{"id":25,"m":7,"d":7,"n":"7.7 双七","en":"7.7 Special","zh":"双倍好心情，快乐每一天。","english":"Double the Joy, Enjoy Every Moment.","ms":"","range":"","special":true,"hue":"sky"},
-{"id":55,"m":7,"d":7,"n":"乔治市世界遗产日","en":"George Town World Heritage City Day","zh":"传承文化，珍惜属于我们的历史。","english":"Celebrating George Town's Living Heritage.","ms":"","range":"","special":false,"hue":"sand"},
+{"id":12,"m":6,"d":9,"n":"端午节","en":"Dragon Boat Festival","zh":"端午安康，幸福常伴。","english":"Wishing You Health and Happiness.","special":false,"hue":"green"},
+{"id":13,"m":6,"d":20,"n":"父亲节","en":"Father’s Day","zh":"父亲节快乐！感谢一路守护与陪伴。","english":"Happy Father's Day! Thank You for Always Being There.","special":false,"hue":"blue"},
+{"id":25,"m":7,"d":7,"n":"7.7 双七","en":"7.7 Special","zh":"双倍好心情，快乐每一天。","english":"Double the Joy, Enjoy Every Moment.","ms":"","range":"","special":true,"hue":"blue"},
+{"id":55,"m":7,"d":7,"n":"乔治市世界遗产日","en":"George Town World Heritage City Day","zh":"传承文化，珍惜属于我们的历史。","english":"Celebrating George Town's Living Heritage.","ms":"","range":"","special":false,"hue":"gold"},
 {"id":56,"m":7,"d":22,"n":"砂拉越日","en":"Sarawak Day","zh":"欢庆砂拉越日，愿多元文化携手向前。","english":"Happy Sarawak Day!","ms":"Selamat Hari Sarawak!","range":"","special":false,"hue":"orange"},
-{"id":57,"m":7,"d":30,"n":"国际友谊日","en":"International Day of Friendship","zh":"友谊长存，珍惜一路同行的人。","english":"Happy International Day of Friendship!","ms":"","range":"","special":true,"hue":"mint"},
-{"id":26,"m":8,"d":2,"n":"农历七月","en":"Seventh Lunar Month","zh":"愿诸事平安，顺心如意。","english":"Wishing You Peace and Well-Being.","ms":"","range":"2–31日","special":true,"hue":"slate"},
-{"id":27,"m":8,"d":8,"n":"七夕节","en":"Qixi Festival","zh":"七夕快乐，愿有情人幸福相伴。","english":"Happy Qixi Festival! May Love Always Be with You.","ms":"","range":"","special":true,"hue":"lavender"},
+{"id":57,"m":7,"d":30,"n":"国际友谊日","en":"International Day of Friendship","zh":"友谊长存，珍惜一路同行的人。","english":"Happy International Day of Friendship!","ms":"","range":"","special":true,"hue":"teal"},
+{"id":26,"m":8,"d":2,"n":"农历七月","en":"Seventh Lunar Month","zh":"愿诸事平安，顺心如意。","english":"Wishing You Peace and Well-Being.","ms":"","range":"2–31日","special":true,"hue":"violet"},
+{"id":27,"m":8,"d":8,"n":"七夕节","en":"Qixi Festival","zh":"七夕快乐，愿有情人幸福相伴。","english":"Happy Qixi Festival! May Love Always Be with You.","ms":"","range":"","special":true,"hue":"violet"},
 {"id":28,"m":8,"d":8,"n":"8.8 双八","en":"8.8 Special","zh":"八方喜气，精彩相伴。","english":"Celebrate the Joy of 8.8!","ms":"","range":"","special":true,"hue":"red"},
-{"id":29,"m":8,"d":16,"n":"中元节","en":"Hungry Ghost Festival","zh":"心怀敬意，愿平安常伴。","english":"Wishing You Peace and Remembrance.","ms":"","range":"","special":true,"hue":"slate"},
+{"id":29,"m":8,"d":16,"n":"中元节","en":"Hungry Ghost Festival","zh":"心怀敬意，愿平安常伴。","english":"Wishing You Peace and Remembrance.","ms":"","range":"","special":true,"hue":"violet"},
 {"id":14,"m":8,"d":31,"n":"国庆日","en":"Merdeka Day","zh":"欢庆独立70周年！同心同行，共创美好未来。","english":"Happy 70th Merdeka! Together Towards a Brighter Future.","ms":"Selamat Hari Merdeka!","special":false,"hue":"blue"},
-{"id":58,"m":8,"d":31,"n":"农历七月收尾","en":"Last Day of the Seventh Lunar Month","zh":"愿平安常在，迎接新的日子。","english":"May Peace Stay with You as a New Month Begins.","ms":"","range":"","special":true,"hue":"slate"},
-{"id":30,"m":9,"d":9,"n":"9.9 久久","en":"9.9 Special","zh":"久久相伴，好心情常在。","english":"May Good Moments Last.","ms":"","range":"","special":true,"hue":"peach"},
-{"id":59,"m":9,"d":14,"n":"中秋前夕","en":"Mid-Autumn Eve","zh":"月将圆，人将聚，愿团圆幸福。","english":"The Moon Is Almost Full. Wishing You a Joyful Reunion.","ms":"","range":"","special":true,"hue":"indigo"},
-{"id":15,"m":9,"d":15,"n":"中秋节","en":"Mid-Autumn Festival","zh":"中秋快乐，月圆人团圆。","english":"Happy Mid-Autumn Festival! Celebrate Together Under the Full Moon.","special":false,"hue":"indigo"},
+{"id":58,"m":8,"d":31,"n":"农历七月收尾","en":"Last Day of the Seventh Lunar Month","zh":"愿平安常在，迎接新的日子。","english":"May Peace Stay with You as a New Month Begins.","ms":"","range":"","special":true,"hue":"violet"},
+{"id":30,"m":9,"d":9,"n":"9.9 久久","en":"9.9 Special","zh":"久久相伴，好心情常在。","english":"May Good Moments Last.","ms":"","range":"","special":true,"hue":"orange"},
+{"id":59,"m":9,"d":14,"n":"中秋前夕","en":"Mid-Autumn Eve","zh":"月将圆，人将聚，愿团圆幸福。","english":"The Moon Is Almost Full. Wishing You a Joyful Reunion.","ms":"","range":"","special":true,"hue":"violet"},
+{"id":15,"m":9,"d":15,"n":"中秋节","en":"Mid-Autumn Festival","zh":"中秋快乐，月圆人团圆。","english":"Happy Mid-Autumn Festival! Celebrate Together Under the Full Moon.","special":false,"hue":"violet"},
 {"id":16,"m":9,"d":16,"n":"马来西亚日","en":"Malaysia Day","zh":"马来西亚日快乐！多元共融，携手向前。","english":"Happy Malaysia Day! United in Diversity.","ms":"Selamat Hari Malaysia!","special":false,"hue":"blue"},
 {"id":60,"m":9,"d":29,"n":"迎九皇爷","en":"Nine Emperor Gods Festival – Welcoming","zh":"敬祈平安，愿福泽与善念常伴。","english":"Wishing You Peace and Well-Being during the Festival.","ms":"","range":"29日晚–30日","special":false,"hue":"gold"},
 {"id":61,"m":10,"d":8,"n":"九皇爷送驾","en":"Nine Emperor Gods Festival – Send-off","zh":"恭送九皇爷，愿平安顺遂。","english":"Wishing You Peace and Well-Being as the Festival Concludes.","ms":"","range":"","special":false,"hue":"gold"},
-{"id":62,"m":10,"d":8,"n":"重阳节・敬老","en":"Chongyang Festival","zh":"敬老爱亲，愿长辈健康平安。","english":"Wishing Our Elders Health, Happiness and Peace.","ms":"","range":"","special":false,"hue":"rose"},
-{"id":31,"m":10,"d":10,"n":"10.10 十全十美","en":"10.10 Special","zh":"十全十美，愿每一天都精彩。","english":"Wishing You a Perfectly Wonderful Day.","ms":"","range":"","special":true,"hue":"ice"},
+{"id":62,"m":10,"d":8,"n":"重阳节・敬老","en":"Chongyang Festival","zh":"敬老爱亲，愿长辈健康平安。","english":"Wishing Our Elders Health, Happiness and Peace.","ms":"","range":"","special":false,"hue":"pink"},
+{"id":31,"m":10,"d":10,"n":"10.10 十全十美","en":"10.10 Special","zh":"十全十美，愿每一天都精彩。","english":"Wishing You a Perfectly Wonderful Day.","ms":"","range":"","special":true,"hue":"blue"},
 {"id":63,"m":10,"d":27,"n":"屠妖节前夕","en":"Deepavali Eve","zh":"点亮希望，喜迎佳节。","english":"Welcome Deepavali with Light and Hope.","ms":"","range":"27日*","special":false,"hue":"violet"},
 {"id":17,"m":10,"d":28,"n":"屠妖节","en":"Deepavali","zh":"屠妖节快乐！愿光明带来希望与喜悦。","english":"Happy Deepavali! May Light Bring Hope and Happiness.","ms":"","range":"28日*","special":false,"hue":"violet"},
 {"id":18,"m":10,"d":31,"n":"万圣节","en":"Halloween","zh":"万圣节快乐！一起享受奇妙的夜晚。","english":"Happy Halloween! Let the Spooky Fun Begin.","special":false,"hue":"orange"},
 {"id":32,"m":11,"d":11,"n":"双十一","en":"11.11 Special","zh":"今日有惊喜，快乐不打烊。","english":"Make 11.11 a Day to Remember.","ms":"","range":"","special":true,"hue":"violet"},
-{"id":64,"m":11,"d":19,"n":"国际男性日","en":"International Men’s Day","zh":"致敬每一份责任与努力，愿健康快乐。","english":"Happy International Men's Day! Wishing You Health and Happiness.","ms":"","range":"","special":true,"hue":"navy"},
-{"id":33,"m":11,"d":26,"n":"黑色星期五","en":"Black Friday","zh":"黑色星期五，精彩的一天。","english":"Make Your Friday Extraordinary.","ms":"","range":"","special":true,"hue":"charcoal"},
-{"id":65,"m":11,"d":29,"n":"网络星期一","en":"Cyber Monday","zh":"新一周，迎接更多精彩。","english":"Welcome a Fresh Week of Possibilities.","ms":"","range":"","special":true,"hue":"sky"},
-{"id":34,"m":12,"d":12,"n":"双十二","en":"12.12 Special","zh":"精彩年末，快乐收尾。","english":"End the Year on a Joyful Note.","ms":"","range":"","special":true,"hue":"sky"},
-{"id":19,"m":12,"d":22,"n":"冬至","en":"Dongzhi Festival","zh":"冬至快乐，一碗温暖，一家团圆。","english":"Happy Dongzhi Festival! Warm Wishes and Happy Reunions.","special":false,"hue":"peach"},
-{"id":20,"m":12,"d":24,"n":"平安夜","en":"Christmas Eve","zh":"平安夜快乐！愿这个夜晚充满温暖与幸福。","english":"Wishing You a Peaceful and Joyful Christmas Eve.","special":false,"hue":"ice"},
+{"id":64,"m":11,"d":19,"n":"国际男性日","en":"International Men’s Day","zh":"致敬每一份责任与努力，愿健康快乐。","english":"Happy International Men's Day! Wishing You Health and Happiness.","ms":"","range":"","special":true,"hue":"blue"},
+{"id":33,"m":11,"d":26,"n":"黑色星期五","en":"Black Friday","zh":"黑色星期五，精彩的一天。","english":"Make Your Friday Extraordinary.","ms":"","range":"","special":true,"hue":"violet"},
+{"id":65,"m":11,"d":29,"n":"网络星期一","en":"Cyber Monday","zh":"新一周，迎接更多精彩。","english":"Welcome a Fresh Week of Possibilities.","ms":"","range":"","special":true,"hue":"blue"},
+{"id":34,"m":12,"d":12,"n":"双十二","en":"12.12 Special","zh":"精彩年末，快乐收尾。","english":"End the Year on a Joyful Note.","ms":"","range":"","special":true,"hue":"blue"},
+{"id":19,"m":12,"d":22,"n":"冬至","en":"Dongzhi Festival","zh":"冬至快乐，一碗温暖，一家团圆。","english":"Happy Dongzhi Festival! Warm Wishes and Happy Reunions.","special":false,"hue":"orange"},
+{"id":20,"m":12,"d":24,"n":"平安夜","en":"Christmas Eve","zh":"平安夜快乐！愿这个夜晚充满温暖与幸福。","english":"Wishing You a Peaceful and Joyful Christmas Eve.","special":false,"hue":"blue"},
 {"id":21,"m":12,"d":25,"n":"圣诞节","en":"Christmas","zh":"圣诞快乐！幸福常伴。","english":"Merry Christmas! May Your Christmas Be Filled with Joy.","special":false,"hue":"green"},
 {"id":22,"m":12,"d":31,"n":"跨年倒数","en":"Countdown to 2028","zh":"告别过去，精彩迈向2028。","english":"Countdown to 2028! A New Chapter Begins.","special":false,"hue":"gold"}
 ]
 </script>
 <!-- Festival color palettes -->
-<script type="application/json" id="themeData">{"red":[["#fce4e2","#a2202c","#e7a4a7","#fff5f3"],["#2b141b","#ff6472","#8c3945","#24171b"]],"teal":[["#dff5f0","#176b66","#9bcfc3","#f4fcfa"],["#102a2a","#40f5da","#267b73","#132321"]],"pink":[["#fbe1ed","#a22c69","#e3a5c4","#fff5f9"],["#30172b","#ff7cce","#884568","#261823"]],"gold":[["#f5ecd6","#806028","#d9c69d","#fffaf0"],["#262116","#e9c675","#73613a","#211e18"]],"saffron":[["#fcead5","#97511d","#e9c18f","#fff6ea"],["#2c2018","#ffbb65","#916433","#261d19"]],"orange":[["#fde7d8","#a54726","#e9b7a0","#fff5ed"],["#2b1914","#ff975a","#945137","#271a17"]],"violet":[["#eee2fa","#7450a0","#c5a8e5","#faf4ff"],["#271b38","#bb8dff","#6d4d94","#241c30"]],"lavender":[["#ece3f6","#765096","#cbb5e4","#fbf6ff"],["#292035","#c3a3ff","#795e96","#241e2e"]],"blue":[["#e3ecfa","#345d9b","#abc1e5","#f5f8ff"],["#172638","#76b6ff","#45658f","#18242f"]],"navy":[["#e0e7f0","#3e597b","#abbbd0","#f4f7fc"],["#18232f","#7caeff","#425c85","#182027"]],"sky":[["#ddf1f9","#216786","#a0cddf","#f3fbff"],["#102835","#57d8ff","#366d89","#15242a"]],"indigo":[["#e5e8fa","#565ba1","#b5b9e4","#f7f7ff"],["#1e2038","#a0aaff","#555f9c","#202032"]],"slate":[["#e6e8ee","#586174","#b9c0ce","#f6f7fa"],["#20232c","#b0b8fa","#60697e","#202229"]],"sage":[["#e6efe4","#4f7051","#b3cbb0","#f5faf4"],["#1b2920","#86db9b","#4b7657","#1c2520"]],"green":[["#dff0e1","#286b45","#acd0b0","#f2faf2"],["#14291c","#59f39b","#3d7954","#17241b"]],"mint":[["#e0f3e7","#376e4e","#aed4be","#f3fcf5"],["#172b21","#71f6b6","#447f64","#172820"]],"peach":[["#fae8db","#9a5a3f","#ddbea8","#fff6f0"],["#30221d","#ffab86","#875d4b","#271f1b"]],"rose":[["#f7e5e8","#925369","#d7b2c1","#fff6f8"],["#2b1d27","#ff93af","#805064","#261d23"]],"sand":[["#efe9dd","#776644","#cdbfa4","#fbf8f0"],["#28241b","#e5c78e","#6e6044","#26231c"]],"ice":[["#e6f0f5","#48667a","#b9cfdb","#f7fbfd"],["#192831","#a0e8ff","#4b6e83","#1b272d"]],"charcoal":[["#e7e8eb","#4a4e59","#bcbfc7","#f8f8fa"],["#191b21","#e8efff","#6b7185","#202128"]],"lemon":[["#f7f0d4","#7b6823","#dbcf93","#fffcf0"],["#2a2817","#eaff79","#777e3d","#24251b"]]}</script>
+<script type="application/json" id="themeData">{
+  "red":[["#fce4e2","#a2202c","#e7a4a7","#fff5f3"],["#2b141b","#ff6472","#8c3945","#24171b"]],
+  "orange":[["#fde7d8","#a54726","#e9b7a0","#fff5ed"],["#2b1914","#ff975a","#945137","#271a17"]],
+  "gold":[["#f5ecd6","#806028","#d9c69d","#fffaf0"],["#262116","#e9c675","#73613a","#211e18"]],
+  "green":[["#dff0e1","#286b45","#acd0b0","#f2faf2"],["#14291c","#59f39b","#3d7954","#17241b"]],
+  "teal":[["#dff5f0","#176b66","#9bcfc3","#f4fcfa"],["#102a2a","#40f5da","#267b73","#132321"]],
+  "blue":[["#e3ecfa","#345d9b","#abc1e5","#f5f8ff"],["#172638","#76b6ff","#45658f","#18242f"]],
+  "violet":[["#eee2fa","#7450a0","#c5a8e5","#faf4ff"],["#271b38","#bb8dff","#6d4d94","#241c30"]],
+  "pink":[["#fbe1ed","#a22c69","#e3a5c4","#fff5f9"],["#30172b","#ff7cce","#884568","#261823"]]
+}</script>
 <script>
 
 // 01 · State, default calendar and preferences
 "use strict";
 const readData=id=>JSON.parse(document.getElementById(id).textContent);
 const blankAssets=()=>Array.from({length:6},(_,i)=>({name:"款式 "+String.fromCharCode(65+i),src:""}));
-const events=readData("eventData").map(event=>({...event,assets:event.assets||blankAssets()}));
+const defaultCalendar=()=>readData("eventData").map(event=>({...event,assets:event.assets||blankAssets()}));
+const events=defaultCalendar();
 const CALENDAR_STORE="empire88-calendar-2027-v1",WELCOME_STORE="empire88-onboard-2027-v2";
+const GUIDE_STORE="empire88-basic-guide-2027-v1";
+const THEME_STORE="festival-theme",LANGUAGE_STORE="festival-language";
+const LOGO_RESET_TAPS=5,LOGO_TAP_GAP=420;
 const palettes=readData("themeData");
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,"0");
-const first=events[0];
-const state={month:first.m,day:first.d,eventId:first.id,theme:"light",language:"zh-CN",editMode:false,previewOpen:false,previewIndex:0,previousFocus:null,selected:new Set(),scope:"event",zipBusy:false,zipMessage:""};
+const initialState=()=>({
+  month:1,day:1,eventId:null,theme:"light",language:"zh-CN",editMode:false,basicGuideSeen:false,
+  previewOpen:false,previewIndex:0,previousFocus:null,selected:new Set(),
+  scope:"event",zipBusy:false,zipMessage:""
+});
+const state=initialState();
+let resetVersion=0;
 const dom={month:$("monthSelect"),calendar:$("calendar"),content:$("content"),mode:$("mode"),language:$("language"),overlay:$("overlay"),previewTitle:$("previewTitle"),previewCount:$("previewCount"),previewArt:$("previewArt"),previewPrev:$("prevAsset"),previewNext:$("nextAsset"),copyPreview:$("copyPreview"),downloadPreview:$("downloadPreview")};
 const isEnglish=()=>state.language==="en";
 const tr=(zh,en)=>isEnglish()?en:zh;
@@ -449,6 +500,12 @@ const festivalDate=e=>{
   const range=e.range?e.range.replace(/日晚/g," evening").replace(/日/g,""):String(e.d);
   return monthsEN[e.m-1]+" "+range;
 };
+
+function festivalSubtitle(event){
+  const date=festivalDate(event);
+  if(!event)return date+tr(" · 请选择有节日的日期。"," · Select a festival date.");
+  return isEnglish()?date:event.en+" · "+date;
+}
 
 // 02 · Localization
 function updateLanguageUI(){
@@ -470,7 +527,7 @@ function updateLanguageUI(){
 }
 function setLanguage(language){
   state.language=language==="en"?"en":"zh-CN";
-  try{localStorage.setItem("festival-language",state.language)}catch(_){}
+  try{localStorage.setItem(LANGUAGE_STORE,state.language)}catch(_){}
   updateLanguageUI();
   render();
   if(state.previewOpen)renderPreview();
@@ -525,6 +582,7 @@ const ICONS={
   dark:[["path",{d:"M20.7 15.1A8.7 8.7 0 0 1 8.9 3.3a8.9 8.9 0 1 0 11.8 11.8Z"}]],
   left:[["path",{d:"m14.6 5.5-6.5 6.5 6.5 6.5"}]],
   right:[["path",{d:"m9.4 5.5 6.5 6.5-6.5 6.5"}]],
+  forward:[["path",{d:"M4 12h16m-6-6 6 6-6 6"}]],
   plus:[["path",{d:"M12 5v14M5 12h14"}]],
   check:[["path",{d:"m5 12.1 4.3 4.3L19 6.8"}]],
   close:[["path",{d:"m6.5 6.5 11 11m0-11-11 11"}]],
@@ -553,7 +611,7 @@ function initializeStaticIcons(){
 
 // 05 · Theme and calendar rendering
 function applyHue(node,event){
-  const palette=palettes[event?.hue]||palettes.charcoal;
+  const palette=palettes[event?.hue]||palettes.gold;
   const tokens=palette[state.theme==="dark"?1:0];
   ["--festival-bg","--festival-accent","--festival-line","--festival-card"].forEach((token,index)=>node.style.setProperty(token,tokens[index]));
 }
@@ -568,7 +626,7 @@ function setTheme(theme){
   state.theme=theme==="dark"?"dark":"light";
   document.documentElement.dataset.theme=state.theme;
   updateThemeButton();
-  try{localStorage.setItem("festival-theme",state.theme)}catch(_){}
+  try{localStorage.setItem(THEME_STORE,state.theme)}catch(_){}
 }
 function chooseMonth(value){
   state.month=((value-1)%12+12)%12+1;
@@ -611,7 +669,7 @@ function renderCalendar(){
       const dots=el("span","date-dots");dots.setAttribute("aria-hidden","true");
       if(list.length>3){dots.style.setProperty("--dot-gap","1px");dots.style.setProperty("--dot-size",Math.max(1,Math.min(3,17/list.length))+"px")}
       for(const event of list){
-        const palette=palettes[event.hue]||palettes.charcoal,dot=el("span","date-dot");
+        const palette=palettes[event.hue]||palettes.gold,dot=el("span","date-dot");
         const dark=state.theme==="dark";
         dot.style.setProperty("--dot-color",palette[dark?1:0][1]);
         dot.style.setProperty("--dot-selected",palette[0][dark?1:2]);
@@ -734,25 +792,28 @@ async function downloadZip(){
   const slots=scopedRecords(state.scope),records=slots.filter(r=>!!r.asset.src),pending=slots.length-records.length;
   if(!slots.length){state.zipMessage=()=>tr("请选择海报素材。","Select posters first.");refreshBatch();return}
   if(!records.length){state.zipMessage=()=>tr("试用成功：已计算 "+slots.length+" 张，待上传后可下载。","Demo: "+slots.length+" posters counted. Download is available after upload.");refreshBatch();return}
-  const label=scopeName(state.scope);
+  const label=scopeName(state.scope),version=resetVersion;
   state.zipBusy=true;state.zipMessage=()=>tr("准备打包…","Preparing archive…");refreshBatch();
   try{
     const entries=[];let size=0;
     for(let i=0;i<records.length;i++){
       const record=records[i];state.zipMessage=()=>tr("正在读取 ","Reading ")+(i+1)+" / "+records.length+tr(" 张"," images");refreshBatch();
       const response=await fetch(record.asset.src);
+      if(version!==resetVersion)return;
       if(!response.ok)throw Error(tr("图片无法读取：","Unable to read image: ")+assetName(record.asset));
       const blob=await response.blob();
       size+=blob.size;
       if(size>ZIP_CAP)throw Error(tr("压缩包超过 750 MB。为保持稳定，请选择按月或勾选部分素材下载。","The archive exceeds 750 MB. Please download by month or select fewer images."));
       entries.push({name:recordFilename(record,blob),bytes:new Uint8Array(await blob.arrayBuffer())});
+      if(version!==resetVersion)return;
     }
     state.zipMessage=()=>tr("正在生成 ZIP…","Creating ZIP…");refreshBatch();
     await new Promise(resolve=>setTimeout(resolve,0));
+    if(version!==resetVersion)return;
     downloadBlob(makeZip(entries),"2027_"+label+".zip");
     state.zipMessage=()=>tr("已开始下载 ","Download started: ")+records.length+tr(" 张素材"," images")+(pending?tr("，"+pending+" 张待上传未打包","; "+pending+" pending posters skipped"):"");
-  }catch(error){state.zipMessage=()=>tr("下载失败：","Download failed: ")+(error.message||tr("请重试","Please try again"))}
-  finally{state.zipBusy=false;refreshBatch()}
+  }catch(error){if(version===resetVersion)state.zipMessage=()=>tr("下载失败：","Download failed: ")+(error.message||tr("请重试","Please try again"))}
+  finally{if(version===resetVersion){state.zipBusy=false;refreshBatch()}}
 }
 
 // 08 · Festival gallery and batch panel rendering
@@ -763,7 +824,8 @@ function assetCard(asset,index){
   const name=el("div","asset-name"),label=el("label","asset-select"),check=el("input");
   check.type="checkbox";check.checked=checked;check.disabled=state.zipBusy;check.setAttribute("aria-label",tr("勾选 ","Select ")+assetName(asset));
   check.addEventListener("change",()=>selectOne(key,check.checked));
-  label.append(check,el("span","",assetName(asset)));name.append(label,el("span","",asset.src?tr("原图","Ready"):tr("待上传","Pending")));
+  label.append(check,makeIcon("check","asset-check"),el("span","",assetName(asset)));
+  name.append(label,el("span","",asset.src?tr("原图","Ready"):tr("待上传","Pending")));
   const actions=el("div","asset-actions");
   actions.append(iconBtn("copy",tr("复制原图","Copy original image"),"btn",()=>copyImage(asset)),iconBtn("download",tr("下载原图","Download original image"),"btn",()=>downloadImage(asset)));
   card.append(name,actions);return card;
@@ -791,9 +853,11 @@ function refreshBatch(){const old=$("batchPanel");if(old)old.replaceWith(buildBa
 function renderContent(){
   dom.content.replaceChildren();
   const list=dayEvents(),e=selectedEvent();
-  const header=el("div","day-header");const copy=el("div");
-  const dateLabel=festivalDate(e);
-  const title=el("h2","",eventName(e)||tr("当天暂无素材","No assets for this date"));title.title=title.textContent;const subtitle=el("p","",e?(isEnglish()?dateLabel:e.en+" · "+dateLabel):dateLabel+tr(" · 请选择有节日的日期。"," · Select a festival date."));subtitle.title=subtitle.textContent;copy.append(title,subtitle);
+  const header=el("div","day-header"),copy=el("div");
+  const title=el("h2","",eventName(e)||tr("当天暂无素材","No assets for this date"));
+  const subtitle=el("p","",festivalSubtitle(e));
+  title.title=title.textContent;subtitle.title=subtitle.textContent;
+  copy.append(title,subtitle);
   header.append(copy,buildFestivalNav());
   if(!e){dom.content.append(header,el("div","empty",tr("此日期尚未安排节日海报。","No festival posters scheduled for this date.")),buildBatchPanel());return}
   const shell=el("section","festival-shell");applyHue(shell,e);shell.append(header);
@@ -837,7 +901,16 @@ function renderPreview(){
 
 // 10 · Calendar editor, validation and JSON storage
 const editor={open:false,m:1,d:1,id:null,previousFocus:null};
-const colorNames={red:["红色","Red"],teal:["青色","Teal"],pink:["粉色","Pink"],gold:["金色","Gold"],saffron:["橙金","Saffron"],orange:["橙色","Orange"],violet:["紫色","Violet"],lavender:["薰衣草紫","Lavender"],blue:["蓝色","Blue"],navy:["深蓝","Navy"],sky:["天蓝","Sky"],indigo:["靛蓝","Indigo"],slate:["蓝灰","Slate"],sage:["鼠尾草绿","Sage"],green:["绿色","Green"],mint:["薄荷绿","Mint"],peach:["蜜桃色","Peach"],rose:["玫瑰色","Rose"],sand:["沙色","Sand"],ice:["冰蓝","Ice"],charcoal:["灰色","Charcoal"],lemon:["柠檬黄","Lemon"]};
+// Accessible labels only. The editor shows the swatches themselves.
+const hueLabels={
+  red:["红色","Red"],orange:["橙色","Orange"],gold:["金色","Gold"],green:["绿色","Green"],
+  teal:["青色","Teal"],blue:["蓝色","Blue"],violet:["紫色","Violet"],pink:["粉色","Pink"]
+};
+// Migrate previous color IDs on load and import without adding extra swatches.
+const legacyHues={
+  saffron:"orange",peach:"orange",sand:"gold",lemon:"gold",sage:"green",mint:"teal",sky:"blue",
+  ice:"blue",navy:"blue",slate:"violet",indigo:"violet",lavender:"violet",charcoal:"violet",rose:"pink"
+};
 function calendarError(zh,en){return Error(tr(zh,en))}
 function validSource(value){
   if(!value)return true;
@@ -857,8 +930,11 @@ function normalizeCalendar(input){
     if(!raw||typeof raw!=="object"||Array.isArray(raw))throw calendarError("节日格式不正确。","Invalid festival entry.");
     const m=Number(raw.m),d=Number(raw.d),n=String(raw.n??"").trim(),en=String(raw.en??"").trim();
     if(!Number.isInteger(m)||m<1||m>12||!Number.isInteger(d)||d<1||d>new Date(2027,m,0).getDate()||!n||!en||n.length>100||en.length>120)throw calendarError("请检查日期及中英文节日名称。","Check the date and both festival names.");
-    const hue=raw.hue||"charcoal";
-    if(!Object.hasOwn(palettes,hue))throw calendarError("未知主题颜色。","Unknown theme color.");
+    // Ignore retired v25 entries in local storage and imported backups, never unrelated same-day events.
+    if(raw.special===true&&Array.isArray(raw.draw)&&raw.draw.length&&[126,202,209].includes(m*100+d))continue;
+    const sourceHue=raw.hue||"gold";
+    const hue=Object.hasOwn(legacyHues,sourceHue)?legacyHues[sourceHue]:sourceHue;
+    if(typeof sourceHue!=="string"||!Object.hasOwn(palettes,hue))throw calendarError("未知主题颜色。","Unknown theme color.");
     let id=raw.id;
     if(id==null){id=0;while(ids.has(id)||input.some(e=>e&&e.id===id))id++}
     if(!Number.isSafeInteger(id)||id<0||ids.has(id))throw calendarError("节日 ID 无效或重复。","Invalid or duplicate festival ID.");
@@ -890,7 +966,10 @@ function installCalendar(list,clearSelection=false){
   if(!storeCalendar())alert(tr("已在本页面保存；浏览器储存不足，请立即导出 JSON。","Saved for this session. Browser storage is unavailable; export JSON now."));
 }
 function loadCalendar(){
-  try{const data=localStorage.getItem(CALENDAR_STORE);if(data){const list=normalizeCalendar(JSON.parse(data));events.splice(0,events.length,...list)}}catch(_){}
+  try{
+    const saved=localStorage.getItem(CALENDAR_STORE);
+    if(saved)events.splice(0,events.length,...normalizeCalendar(JSON.parse(saved)));
+  }catch(_){/* Keep built-in dates when local data is unavailable. */}
 }
 function currentDateKey(now=new Date()){
   try{
@@ -913,7 +992,8 @@ function updateCalendarActions(){
   edit.title=tr(state.editMode?"完成编辑":"编辑日历",state.editMode?"Exit editing":"Edit calendar");setIconButton(edit,state.editMode?"check":"plus",edit.title);edit.setAttribute("aria-pressed",String(state.editMode));
   ex.textContent=tr("导出 JSON","Export JSON");ex.title=tr("导出 JSON","Export JSON");ex.setAttribute("aria-label",ex.title);
   im.textContent=tr("导入 JSON","Import JSON");im.title=tr("导入 JSON","Import JSON");im.setAttribute("aria-label",im.title);
-  logo.title=tr("单击返回今天或下一节日；双击重播引导","Click to return to today or next festival; double-click to replay the guide");logo.setAttribute("aria-label",logo.title);
+  logo.title=tr("单击返回今天或下一个节日，连按 "+LOGO_RESET_TAPS+" 次重置日历和设置","Tap once for today or the next festival. Tap "+LOGO_RESET_TAPS+" times in a row to reset the calendar and settings.");
+  logo.setAttribute("aria-label",logo.title);
   $("editHint").hidden=!state.editMode;$("editHint").textContent=tr("编辑模式 · 点击日期","Edit · Tap any date");
 }
 function toggleEdit(){
@@ -926,14 +1006,17 @@ function exportCalendar(){
 }
 async function importCalendarFile(file){
   if(!file)return;
+  const version=resetVersion;
   try{
     if(file.size>100*1024*1024)throw calendarError("JSON 文件过大。","JSON file is too large.");
-    const list=normalizeCalendar(JSON.parse(await file.text()));
+    const text=await file.text();
+    if(version!==resetVersion)return;
+    const list=normalizeCalendar(JSON.parse(text));
     if(!confirm(tr("导入 "+list.length+" 个节日并替换当前日历？","Replace the current calendar with "+list.length+" festivals?")))return;
     installCalendar(list,true);resetToCurrentFestival();
     alert(tr("导入成功。","Import complete."));
-  }catch(e){alert(tr("导入失败：","Import failed: ")+(e.message||tr("请检查 JSON 文件。","Check the JSON file.")))}
-  finally{$("calendarFile").value=""}
+  }catch(e){if(version===resetVersion)alert(tr("导入失败：","Import failed: ")+(e.message||tr("请检查 JSON 文件。","Check the JSON file.")))}
+  finally{if(version===resetVersion)$("calendarFile").value=""}
 }
 function editorOptions(){
   const select=$("editorEvent");select.replaceChildren();
@@ -941,14 +1024,25 @@ function editorOptions(){
   for(const e of existing){const option=el("option","",eventName(e));option.value=String(e.id);select.append(option)}
   const add=el("option","",tr("＋ 新增节日","＋ Add festival"));add.value="new";select.append(add);select.value=editor.id==null?"new":String(editor.id);
 }
-function editorSwatch(){
-  const color=palettes[$("editorHue").value]||palettes.charcoal;
-  $("editorSwatch").style.background=color[state.theme==="dark"?1:0][1];
+function renderSwatches(selected){
+  const grid=$("editorHue");
+  grid.replaceChildren();
+  for(const [key,names] of Object.entries(hueLabels)){
+    const [light,dark]=palettes[key];
+    const choice=el("label","swatch-choice"),radio=el("input"),swatch=el("span","color-swatch");
+    radio.type="radio";radio.name="hue";radio.value=key;radio.checked=key===selected;
+    radio.setAttribute("aria-label",tr(...names));
+    swatch.style.setProperty("--swatch-light",light[2]);
+    swatch.style.setProperty("--swatch-dark",dark[1]);
+    swatch.append(makeIcon("check"));
+    choice.append(radio,swatch);grid.append(choice);
+  }
 }
 function fillEditor(id){
   editor.id=id==="new"||id==null?null:Number(id);
   const e=events.find(e=>e.id===editor.id);
-  $("editorZh").value=e?.n||"";$("editorEn").value=e?.en||"";$("editorHue").value=e?.hue||"gold";editorSwatch();
+  $("editorZh").value=e?.n||"";$("editorEn").value=e?.en||"";
+  renderSwatches(e?.hue||"gold");
   $("editorSourceList").replaceChildren();
   for(const [i,a] of (e?.assets||blankAssets()).entries()){
     const label=el("label","editor-field",assetName(a)),input=el("input");
@@ -961,9 +1055,11 @@ function openEditor(m,d,demo=false){
   editor.open=true;editor.m=m;editor.d=d;editor.id=events.find(e=>e.m===m&&e.d===d)?.id??null;editor.previousFocus=document.activeElement;
   $("editorTitle").textContent=tr("编辑节日","Edit festival");$("editorDate").textContent="2027 / "+pad(m)+" / "+pad(d);
   $("editorEventLabel").textContent=tr("节日","Festival");$("editorZhLabel").textContent=tr("中文名称","Chinese name");$("editorEnLabel").textContent=tr("英文名称","English name");$("editorHueLabel").textContent=tr("主题颜色","Theme color");$("editorAssetLabel").textContent=tr("海报路径（可选，6 张）","Poster paths (optional, 6 slots)");$("editorSave").textContent=tr("保存","Save");$("editorDelete").textContent=tr("删除节日","Delete festival");$("editorClose").setAttribute("aria-label",tr("关闭编辑","Close editor"));
-  $("editorHue").replaceChildren();for(const hue of Object.keys(palettes)){const name=colorNames[hue]||[hue,hue],option=el("option","",tr(name[0],name[1]));option.value=hue;$("editorHue").append(option)}
+  $("editorNote").textContent=tr("连按 Logo "+LOGO_RESET_TAPS+" 次会清除日历修改并重置设置。需要备份时请先导出 JSON。","Tapping the logo "+LOGO_RESET_TAPS+" times in a row clears calendar edits and resets settings. Export JSON first to keep a backup.");
   editorOptions();fillEditor(editor.id);$("editorAssets").open=false;
-  $("editorOverlay").hidden=false;document.body.classList.add("overlay-open");$("calendarHeader").inert=true;dom.content.inert=true;if(!demo)$("editorZh").focus({preventScroll:true});
+  $("editorOverlay").hidden=false;document.body.classList.add("overlay-open");$("calendarHeader").inert=true;dom.content.inert=true;
+  $("editorDialog").scrollTop=0;
+  if(!demo)$(window.matchMedia?.("(pointer:coarse)")?.matches?"editorClose":"editorZh").focus({preventScroll:true});
 }
 function closeEditor(){
   if(!editor.open)return;editor.open=false;$("editorOverlay").hidden=true;document.body.classList.remove("overlay-open");$("calendarHeader").inert=false;dom.content.inert=false;editor.previousFocus?.focus({preventScroll:true});
@@ -972,7 +1068,7 @@ function saveEditor(){
   try{
     const old=events.find(e=>e.id===editor.id),assets=blankAssets().map((a,i)=>({...old?.assets?.[i],...a,name:old?.assets?.[i]?.name||a.name,src:$("editorSrc"+i).value.trim()}));
     const id=old?.id??(Math.max(-1,...events.map(x=>x.id))+1);
-    const item={...old,id,m:editor.m,d:editor.d,n:$("editorZh").value.trim(),en:$("editorEn").value.trim(),hue:$("editorHue").value,assets};
+    const item={...old,id,m:editor.m,d:editor.d,n:$("editorZh").value.trim(),en:$("editorEn").value.trim(),hue:$("editorHue").querySelector("input:checked").value,assets};
     const list=normalizeCalendar([...events.filter(e=>e.id!==id),item]);
     installCalendar(list);state.month=item.m;state.day=item.d;state.eventId=id;closeEditor();render();window.scrollTo({top:0,behavior:"auto"});
   }catch(e){$("editorError").textContent=e.message}
@@ -985,13 +1081,43 @@ function deleteEditorEvent(){
 }
 
 // 11 · Calendar editor and logo controls
-let lastLogoTap=0;
-$("brandReset").addEventListener("click",()=>{
+const brandButton=$("brandReset");
+let logoTapCount=0,lastLogoTap=0;
+function clearLogoTaps(){logoTapCount=0;lastLogoTap=0}
+function resetLibrary(){
+  clearLogoTaps();
+  if(welcome.open)return;
+  resetVersion++;
+  closeLanguageMenu();
+  events.splice(0,events.length,...defaultCalendar());
+  Object.assign(state,initialState());
+  $("calendarFile").value="";
+  // Leave unrelated browser data intact.
+  for(const key of [CALENDAR_STORE,WELCOME_STORE,GUIDE_STORE,THEME_STORE,LANGUAGE_STORE]){
+    try{localStorage.removeItem(key)}catch(_){/* The in-memory reset still works in private browsing. */}
+  }
+  document.documentElement.dataset.theme=state.theme;
+  updateLanguageUI();
+  resetToCurrentFestival();
+  showWelcome(0);
+}
+brandButton.addEventListener("click",()=>{
+  if(welcome.open||tour.open)return;
   const now=Date.now();
-  if(lastLogoTap&&now-lastLogoTap<=420){lastLogoTap=0;restartWelcome();return}
-  lastLogoTap=now;resetToCurrentFestival();
+  if(now<lastLogoTap||now-lastLogoTap>LOGO_TAP_GAP)clearLogoTaps();
+  lastLogoTap=now;
+  logoTapCount++;
+  if(logoTapCount===1)resetToCurrentFestival();
+  else if(logoTapCount===LOGO_RESET_TAPS)resetLibrary();
 });
-$("brandReset").addEventListener("dblclick",event=>{event.preventDefault();lastLogoTap=0;if(!welcome.open)restartWelcome()});
+brandButton.addEventListener("keydown",event=>{
+  if(event.repeat&&(event.key==="Enter"||event.key===" "))event.preventDefault();
+});
+document.addEventListener("pointerdown",event=>{
+  if(logoTapCount&&!brandButton.contains(event.target))clearLogoTaps();
+},true);
+brandButton.addEventListener("blur",clearLogoTaps);
+window.addEventListener("blur",clearLogoTaps);
 $("editCalendar").addEventListener("click",toggleEdit);
 $("exportCalendar").addEventListener("click",exportCalendar);
 $("importCalendar").addEventListener("click",()=>{if(!state.zipBusy)$("calendarFile").click()});
@@ -999,7 +1125,6 @@ $("calendarFile").addEventListener("change",e=>importCalendarFile(e.target.files
 $("editorClose").addEventListener("click",closeEditor);
 $("editorOverlay").addEventListener("click",e=>{if(e.target===$("editorOverlay"))closeEditor()});
 $("editorEvent").addEventListener("change",()=>fillEditor($("editorEvent").value));
-$("editorHue").addEventListener("change",editorSwatch);
 $("editorForm").addEventListener("submit",e=>{e.preventDefault();saveEditor()});
 $("editorDelete").addEventListener("click",deleteEditorEvent);
 document.addEventListener("keydown",event=>{
@@ -1081,44 +1206,60 @@ document.addEventListener("keydown",event=>{
 
 // 15 · Four-step guide and selectable advanced topics
 const guideSteps=[
-  {selector:".month-nav",region:"header",pulse:"buttons",zh:"上个月 / 下个月",en:"Previous / next month"},
-  {selector:".festival-nav",pulse:"buttons",zh:"上一个节日 / 下一个节日",en:"Previous / next festival"},
-  {selector:".gallery .asset-actions",pulse:"buttons",zh:"复制原图 / 下载原图",en:"Copy original / Download original"},
-  {selector:"#batchPanel",zh:"批量下载",en:"Batch download"}
+  {selector:".month-nav",region:"header",highlight:"button",zh:"切换月份",en:"Switch months"},
+  {selector:".festival-nav",highlight:"button",zh:"切换节日",en:"Switch festivals"},
+  {selector:".gallery .asset-actions",highlight:"button",zh:"复制或下载原图",en:"Copy or download the original"},
+  {selector:"#batchPanel",zh:"批量下载海报",en:"Download posters in bulk"}
 ];
 const guideTopics=[
   {id:"interface",zh:"界面设置",en:"Interface settings",steps:[
-    {selector:"#language",region:"header",zh:"地球：选择中文或 English",en:"Globe: choose Chinese or English"},
-    {selector:"#mode",region:"header",zh:"切换深色 / 浅色模式",en:"Switch dark / light mode"}
+    {selector:"#language",region:"header",zh:"选择中文或英文",en:"Choose Chinese or English"},
+    {selector:"#mode",region:"header",zh:"切换浅色与深色模式",en:"Switch to light or dark mode"}
   ]},
-  {id:"calendar",zh:"日历使用",en:"Using the calendar",steps:[
-    {selector:"#brandReset",region:"header",zh:"点击 Logo 返回今天或下一节日",en:"Tap the logo to return to today or the next festival"},
-    {selector:"#monthSelect",region:"header",zh:"点击月份直接选择指定月份",en:"Tap the month to select it directly"},
-    {selector:".date.has",region:"header",needsEvent:true,zh:"点击有色点的日期查看节日",en:"Tap a marked date to view its festival"},
-    {selector:".events",scene:"multi",needsMulti:true,pulse:"buttons",zh:"切换同一天的不同节日",en:"Switch festivals on the same date"}
+  {id:"calendar",zh:"日历浏览",en:"Calendar navigation",steps:[
+    {selector:"#brandReset",region:"header",outset:3,zh:"返回今天或下一个节日",en:"Go to today or the next festival"},
+    {selector:"#monthSelect",region:"header",zh:"跳转到指定月份",en:"Jump to a specific month"},
+    {selector:".date.has",region:"header",needsEvent:true,zh:"选择带圆点的日期查看节日",en:"View festivals on marked dates"},
+    {selector:".events",scene:"multi",needsMulti:true,highlight:"button",zh:"切换当天的节日",en:"Switch festivals on the same day"}
   ]},
-  {id:"editing",zh:"日历编辑与 JSON",en:"Calendar editing & JSON",steps:[
-    {selector:"#editCalendar",region:"header",zh:"开启编辑模式，点击任意日期编辑",en:"Enable edit mode; tap any date to edit"},
-    {selector:".editor-actions",region:"modal",scene:"editor",pulse:"buttons",zh:"填写节日资料，保存或删除节日",en:"Enter festival details, then save or delete"},
-    {selector:"#editToolbar",region:"header",scene:"edit",pulse:"buttons",zh:"导入 JSON / 导出 JSON",en:"Import / Export JSON"}
+  {id:"editing",zh:"日历编辑与 JSON",en:"Calendar editing and JSON",steps:[
+    {selector:"#editCalendar",region:"header",zh:"开启编辑模式后选择日期",en:"Enable editing and select a date"},
+    {selector:".editor-actions",region:"modal",scene:"editor",highlight:"button",zh:"保存修改或删除节日",en:"Save changes or delete the festival"},
+    {selector:"#editToolbar",region:"header",scene:"edit",highlight:"button",zh:"导入或导出 JSON 文件",en:"Import or export a JSON file"}
   ]},
   {id:"preview",zh:"海报预览",en:"Poster preview",steps:[
-    {selector:".gallery .poster",needsEvent:true,zh:"点击海报放大预览",en:"Tap a poster to enlarge it"},
-    {selector:".preview-stage",region:"modal",scene:"preview",needsEvent:true,pulse:"buttons",zh:"左右滑动或按箭头切换图片",en:"Swipe or use arrows to browse images"},
-    {selector:"#closePreview",region:"modal",scene:"preview",needsEvent:true,zh:"关闭放大预览",en:"Close the enlarged preview"}
+    {selector:".gallery .poster",needsEvent:true,zh:"放大预览海报",en:"Enlarge a poster"},
+    {selector:".preview-stage",region:"modal",scene:"preview",needsEvent:true,highlight:"button",zh:"左右滑动或用箭头切换海报",en:"Swipe or use the arrows to browse"},
+    {selector:"#closePreview",region:"modal",scene:"preview",needsEvent:true,zh:"关闭海报预览",en:"Close the preview"}
   ]},
-  {id:"selection",zh:"素材勾选与下载范围",en:"Selection & download scope",steps:[
-    {selector:".gallery .asset-select",needsEvent:true,zh:"勾选需要的海报",en:"Select the posters you need"},
-    {selector:".gallery-tools",needsEvent:true,pulse:"buttons",zh:"全选本主题 / 取消全选",en:"Select / deselect all posters in this festival"},
-    {selector:".batch-select",zh:"选择批量下载范围",en:"Choose the batch download scope"},
-    {selector:".batch-foot .small-action",zh:"清空所有已勾选素材",en:"Clear all selected posters"}
+  {id:"selection",zh:"海报勾选与下载",en:"Poster selection and downloads",steps:[
+    {selector:".gallery .asset-select",highlight:"input",outset:3,needsEvent:true,zh:"勾选要下载的海报",en:"Select posters to download"},
+    {selector:".gallery-tools",needsEvent:true,highlight:"button",zh:"全选本组海报或取消全选",en:"Select or deselect the whole set"},
+    {selector:".batch-select",zh:"选择批量下载范围",en:"Choose which posters to include"},
+    {selector:".batch-foot .small-action",zh:"取消所有勾选",en:"Clear all selections"}
   ]}
 ];
-const tour={open:false,mode:"basic",index:0,original:null,sample:null,scene:null,frame:0,advanced:[]};
+const tour={open:false,mode:"basic",index:0,original:null,sample:null,scene:null,frame:0,advanced:[],backToBasics:false};
 const guide=$("guide"),focusRing=$("guideFocus"),guideTip=$("guideTip"),guidePulses=$("guidePulses");
+const guideBack=$("guideBack"),guideNext=$("guideNext"),guideAdvanced=$("guideAdvanced");
+let guideReminder=0;
 const clamp=(value,min,max)=>Math.max(min,Math.min(value,Math.max(min,max)));
 const activeSteps=()=>tour.mode==="advanced"?tour.advanced:guideSteps;
 function guideTarget(){const step=activeSteps()[tour.index];return step?document.querySelector(step.selector):null}
+// Keep the whole label readable, but outline only its control.
+function guideBox(source,bounds,outset){
+  const rect=source.getBoundingClientRect(),css=getComputedStyle(source);
+  const left=clamp(rect.left-outset,bounds.left,bounds.right);
+  const top=clamp(rect.top-outset,bounds.top,bounds.bottom);
+  const width=Math.max(0,Math.min(bounds.right,rect.right+outset)-left);
+  const height=Math.max(0,Math.min(bounds.bottom,rect.bottom+outset)-top);
+  const radius=parseFloat(css.borderTopLeftRadius)||parseFloat(css.getPropertyValue("--control-radius"));
+  return {left,top,width,height,radius:Math.min(radius+outset,width/3,height/3)};
+}
+function placeGuideBox(node,box){
+  const {left,top,width,height,radius}=box;
+  Object.assign(node.style,{left:left+"px",top:top+"px",width:width+"px",height:height+"px",borderRadius:radius+"px"});
+}
 function guidePosition(){
   if(!tour.open)return;
   const w=document.documentElement.clientWidth,h=window.innerHeight;
@@ -1129,17 +1270,16 @@ function guidePosition(){
   const step=activeSteps()[tour.index],target=guideTarget();
   if(!target){focusRing.style.visibility="hidden";guidePulses.replaceChildren();Object.assign(guideTip.style,{left:"12px",top:"12px"});return}
   focusRing.style.visibility="visible";
-  const box=target.getBoundingClientRect(),header=$("calendarHeader").getBoundingClientRect();
-  const topBound=step.region?0:Math.max(0,header.bottom);
-  const left=clamp(box.left-4,4,w-8),right=clamp(box.right+4,left+4,w-4);
-  const top=clamp(box.top-4,topBound,h-8),bottom=clamp(box.bottom+4,top+4,h-4);
-  Object.assign(focusRing.style,{left:left+"px",top:top+"px",width:(right-left)+"px",height:(bottom-top)+"px"});
-  const controls=step.pulse?[...target.querySelectorAll(step.pulse==="controls"?"button,select":"button")]:[target];
-  const visible=(controls.length?controls:[target]).map(control=>control.getBoundingClientRect()).map(rect=>({
-    l:Math.max(left,rect.left),t:Math.max(top,rect.top),r:Math.min(right,rect.right),b:Math.min(bottom,rect.bottom)
-  })).filter(rect=>rect.r-rect.l>4&&rect.b-rect.t>4);
+  const topBound=step.region?0:clamp($("calendarHeader").getBoundingClientRect().bottom,0,h-4);
+  const outset=step.outset||0;
+  const focus=guideBox(target,{left:4,top:topBound,right:w-4,bottom:h-4},Math.max(4,outset+2));
+  const {left,top}=focus,right=left+focus.width,bottom=top+focus.height;
+  const controls=step.highlight?[...target.querySelectorAll(step.highlight)]:[target];
+  const visible=controls.map(control=>guideBox(control,{left,top,right,bottom},outset))
+    .filter(box=>box.width>4&&box.height>4);
+  placeGuideBox(focusRing,focus);
   if(guidePulses.children.length!==visible.length)guidePulses.replaceChildren(...visible.map(()=>el("div","guide-pulse")));
-  visible.forEach((rect,i)=>Object.assign(guidePulses.children[i].style,{left:rect.l+"px",top:rect.t+"px",width:(rect.r-rect.l)+"px",height:(rect.b-rect.t)+"px"}));
+  visible.forEach((box,i)=>placeGuideBox(guidePulses.children[i],box));
   const tw=guideTip.offsetWidth,th=guideTip.offsetHeight,gap=10;
   const x=clamp(left+(right-left-tw)/2,12,w-tw-12);
   const below=bottom+gap,above=top-th-gap;
@@ -1181,18 +1321,46 @@ function setGuideScene(step){
   if(scene==="editor"){openEditor(state.month,state.day,true);$("editorOverlay").inert=true}
   $("calendarHeader").inert=true;dom.content.inert=true;
 }
+function clearGuideReminder(){
+  if(guideReminder)clearTimeout(guideReminder);
+  guideReminder=0;
+  guideNext.dataset.remind="false";
+}
+function remindGuideAction(){
+  if(!tour.open||tour.mode==="topics")return;
+  clearGuideReminder();
+  const progress=$("guideStep"),count=progress.dataset.count,label=guideNext.textContent;
+  progress.textContent=count+tr(" · 请点「"+label+"」"," · Tap "+label);
+  guideNext.dataset.remind="true";
+  guideNext.focus({preventScroll:true});
+  guideReminder=setTimeout(()=>{
+    progress.textContent=count;
+    clearGuideReminder();
+  },1800);
+}
+function renderGuideActions(){
+  clearGuideReminder();
+  const basic=tour.mode==="basic",topics=tour.mode==="topics";
+  const forward=!topics&&tour.index<activeSteps().length-1;
+  guideBack.hidden=guideBack.disabled=topics?!tour.backToBasics:basic&&tour.index===0;
+  guideBack.textContent=topics?tr("返回","Back"):tr("上一步","Back");
+  guideAdvanced.hidden=!basic||forward;
+  guideAdvanced.textContent=tr("进阶教学","Advanced");
+  guideNext.dataset.forward=String(forward);
+  guideNext.textContent=forward?tr("下一步","Next"):tr("完成","Done");
+  if(forward)guideNext.append(makeIcon("forward"));
+}
 function showGuideStep(index){
   const steps=activeSteps();
   guide.className="guide";$("guideTopics").hidden=true;
   tour.index=clamp(index,0,steps.length-1);
   const step=steps[tour.index],copy=isEnglish()?step.en:step.zh;
   setGuideScene(step);
-  $("guideStep").textContent=(tour.index+1)+" / "+steps.length;
+  const progress=$("guideStep");
+  progress.textContent=progress.dataset.count=(tour.index+1)+" / "+steps.length;
   $("guideTitle").textContent=copy;
-  $("guideBack").textContent=tr("上一步","Back");$("guideBack").disabled=tour.mode==="basic"&&tour.index===0;
-  $("guideAdvanced").hidden=!(tour.mode==="basic"&&tour.index===guideSteps.length-1);
-  $("guideAdvanced").textContent=tr("进阶教学","Advanced");
-  $("guideNext").textContent=tour.index===steps.length-1?tr("完成","Done"):tr("下一步","Next");
+  renderGuideActions();
+  guidePulses.replaceChildren();
   const target=guideTarget();
   if(target){
     if(step.region==="header")window.scrollTo({top:0,behavior:"instant"});
@@ -1206,6 +1374,15 @@ function showGuideStep(index){
     }
   }
   guidePosition();guideSchedule();
+  if(tour.index===0)guideNext.focus({preventScroll:true});
+  if(tour.mode==="basic"&&tour.index===steps.length-1&&!state.basicGuideSeen){
+    state.basicGuideSeen=true;
+    try{localStorage.setItem(GUIDE_STORE,"1")}catch(_){}
+  }
+}
+function showBasics(){
+  tour.mode="basic";
+  showGuideStep(0);
 }
 function startGuide(){
   if(tour.open||state.previewOpen||editor.open||state.zipBusy)return;
@@ -1214,14 +1391,14 @@ function startGuide(){
     const sample=monthEvents()[0]||events[0];
     if(sample){state.month=sample.m;state.day=sample.d;state.eventId=sample.id;render()}
   }
-  tour.sample={month:state.month,day:state.day,eventId:state.eventId,editMode:state.editMode};tour.mode="basic";tour.scene=null;
-  tour.open=true;guide.hidden=false;
+  tour.sample={month:state.month,day:state.day,eventId:state.eventId,editMode:state.editMode};
+  tour.open=true;tour.backToBasics=false;guide.hidden=false;
   $("calendarHeader").inert=true;dom.content.inert=true;
-  showGuideStep(0);$("guideNext").focus({preventScroll:true});
+  if(state.basicGuideSeen)showGuideTopics();
+  else showBasics();
 }
 function availableTopicSteps(topic){
-  const haveEvents=events.length>0,haveMulti=!!multiFestival();
-  return topic.steps.filter(step=>(!step.needsEvent||haveEvents)&&(!step.needsMulti||haveMulti));
+  return topic.steps.filter(step=>(!step.needsEvent||events.length)&&(!step.needsMulti||multiFestival()));
 }
 function showGuideTopics(){
   if(!tour.open)return;
@@ -1232,26 +1409,30 @@ function showGuideTopics(){
   tour.mode="topics";tour.index=0;guide.className="guide choosing";
   const list=$("guideTopics");list.replaceChildren();list.hidden=false;
   list.setAttribute("aria-label",tr("进阶教学分类","Advanced topics"));
-  for(const topic of guideTopics){
-    if(!availableTopicSteps(topic).length)continue;
-    const button=btn("","btn guide-topic",()=>startGuideTopic(topic.id));
-    button.append(el("span","",isEnglish()?topic.en:topic.zh),makeIcon("right"));list.append(button);
+  function addTopic(label,action){
+    const button=btn("","btn guide-topic",action);
+    button.append(el("span","",label),makeIcon("right"));
+    list.append(button);
   }
+  addTopic(tr("基础教学","Basic guide"),showBasics);
+  for(const topic of guideTopics){
+    if(availableTopicSteps(topic).length)addTopic(tr(topic.zh,topic.en),()=>startGuideTopic(topic.id));
+  }
+  list.scrollTop=0;
   $("guideStep").textContent=tr("进阶教学","Advanced");
-  $("guideTitle").textContent=tr("选择教学分类","Choose a topic");
-  $("guideBack").textContent=tr("返回","Back");$("guideBack").disabled=false;
-  $("guideAdvanced").hidden=true;$("guideNext").textContent=tr("完成","Done");
+  $("guideTitle").textContent=tr("选择教学主题","Choose a topic");
+  renderGuideActions();
   guidePosition();guideSchedule();
-  (list.children[0]||$("guideNext")).focus({preventScroll:true});
+  list.children[0].focus({preventScroll:true});
 }
 function startGuideTopic(id){
   const topic=guideTopics.find(item=>item.id===id);if(!tour.open||!topic)return;
   tour.advanced=availableTopicSteps(topic);if(!tour.advanced.length)return;
-  tour.mode="advanced";showGuideStep(0);$("guideNext").focus({preventScroll:true});
+  tour.mode="advanced";showGuideStep(0);
 }
-function startAdvancedGuide(){showGuideTopics()}
 function closeGuide(){
   if(!tour.open)return;
+  clearGuideReminder();
   closeGuideScene();
   tour.open=false;if(tour.frame){cancelAnimationFrame(tour.frame);tour.frame=0}
   guide.hidden=true;guide.className="guide";$("guideTopics").hidden=true;guidePulses.replaceChildren();$("calendarHeader").inert=false;dom.content.inert=false;
@@ -1261,7 +1442,7 @@ function closeGuide(){
   }
   window.scrollTo({top:original.scroll,behavior:"instant"});
   $("help").focus({preventScroll:true});
-  tour.original=null;tour.sample=null;tour.scene=null;tour.mode="basic";
+  tour.original=null;tour.sample=null;tour.scene=null;tour.mode="basic";tour.index=0;tour.advanced=[];
 }
 function nextGuide(){
   if(tour.mode==="topics"){closeGuide();return}
@@ -1270,17 +1451,27 @@ function nextGuide(){
   }else showGuideStep(tour.index+1);
 }
 function previousGuide(){
-  if(tour.mode==="topics"){tour.mode="basic";showGuideStep(guideSteps.length-1)}
-  else if(tour.mode==="advanced"&&tour.index===0)showGuideTopics();
+  if(tour.mode==="topics"){
+    if(!tour.backToBasics)return;
+    tour.mode="basic";showGuideStep(guideSteps.length-1);
+  }else if(tour.mode==="advanced"&&tour.index===0)showGuideTopics();
   else showGuideStep(tour.index-1);
 }
 $("help").addEventListener("click",startGuide);
 $("guideClose").addEventListener("click",closeGuide);
-$("guideBack").addEventListener("click",previousGuide);
-$("guideAdvanced").addEventListener("click",startAdvancedGuide);
-$("guideNext").addEventListener("click",nextGuide);
-guide.addEventListener("click",event=>{if(event.target===guide)closeGuide()});
-guide.addEventListener("wheel",event=>event.preventDefault(),{passive:false});
+guideBack.addEventListener("click",previousGuide);
+guideAdvanced.addEventListener("click",()=>{
+  tour.backToBasics=true;
+  showGuideTopics();
+});
+guideNext.addEventListener("click",nextGuide);
+guide.addEventListener("click",event=>{
+  if(event.target===focusRing)remindGuideAction();
+  else if(event.target===guide)closeGuide();
+});
+guide.addEventListener("wheel",event=>{
+  if(!event.target.closest(".guide-topics"))event.preventDefault();
+},{passive:false});
 window.addEventListener("resize",guideSchedule,{passive:true});
 window.addEventListener("scroll",guideSchedule,{passive:true});
 window.visualViewport?.addEventListener("resize",guideSchedule,{passive:true});
@@ -1312,7 +1503,7 @@ function showWelcome(stage){
   welcome.open=true;welcome.stage=stage;$("onboard").hidden=false;$("calendarHeader").inert=true;dom.content.inert=true;
   const trigger=$("onboardTrigger"),languageHit=$("onboardLanguage");
   languageHit.hidden=stage!==1;languageHit.setAttribute("aria-label",tr("切换语言","Switch language"));
-  const message=stage===0?tr("点击地球选择语言","Tap globe to choose language"):tr("点击「？」查看教学","Tap ? for the guide");
+  const message=stage===0?tr("选择界面语言","Choose a language"):tr("查看使用教学","Open the quick guide");
   $("onboardTip").textContent=message;$("onboardTip").hidden=!languageMenu.hidden;trigger.setAttribute("aria-label",message);
   positionWelcome();requestAnimationFrame(positionWelcome);trigger.focus({preventScroll:true});
 }
@@ -1320,11 +1511,6 @@ function dismissWelcome(){
   if(!welcome.open)return;
   welcome.open=false;closeLanguageMenu();$("onboard").hidden=true;$("calendarHeader").inert=false;dom.content.inert=false;
   try{localStorage.setItem(WELCOME_STORE,"1")}catch(_){}
-}
-function restartWelcome(){
-  if(welcome.open)return;
-  try{localStorage.removeItem(WELCOME_STORE)}catch(_){}
-  resetToCurrentFestival();showWelcome(0)
 }
 function activateWelcome(){
   if(!welcome.open)return;
@@ -1371,8 +1557,16 @@ function revealLogo(){
   };
   if(logo.complete&&logo.naturalWidth)removeWhiteMatte();else logo.addEventListener("load",removeWhiteMatte,{once:true});
 }
-let stored="light",storedLanguage="zh-CN",onboarded=false;try{stored=localStorage.getItem("festival-theme")||"light";storedLanguage=localStorage.getItem("festival-language")||"zh-CN";onboarded=localStorage.getItem(WELCOME_STORE)==="1"}catch(_){}
-initializeStaticIcons();loadCalendar();resetToCurrentFestival(new Date(),false);setTheme(stored);setLanguage(storedLanguage);revealLogo();if(!onboarded)showWelcome(0);
+let stored="light",storedLanguage="zh-CN",onboarded=false;
+try{
+  stored=localStorage.getItem(THEME_STORE)||"light";
+  storedLanguage=localStorage.getItem(LANGUAGE_STORE)||"zh-CN";
+  onboarded=localStorage.getItem(WELCOME_STORE)==="1";
+  state.basicGuideSeen=localStorage.getItem(GUIDE_STORE)==="1";
+}catch(_){}
+initializeStaticIcons();loadCalendar();resetToCurrentFestival(new Date(),false);
+setTheme(stored);setLanguage(storedLanguage);revealLogo();
+if(!onboarded&&!state.basicGuideSeen)showWelcome(0);
 </script>
 </body>
 </html>
