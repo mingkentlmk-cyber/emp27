@@ -184,7 +184,7 @@ button.poster:hover{filter:brightness(.96)}
 .guide-close:hover{background:var(--hover)}
 .guide-title{font-size:17px;line-height:1.3;margin:0;font-weight:760;text-wrap:balance}
 .guide-actions .btn{flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere}
-#guideBack{color:var(--muted)}
+#guideBack,#guideBasics{color:var(--muted)}
 #guideAdvanced{color:var(--brand-gold);border-color:var(--gold-line)}
 #guideNext{display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;font-weight:750;border-color:var(--primary)}
 #guideNext .ui-icon{width:18px;height:18px}
@@ -1206,37 +1206,40 @@ document.addEventListener("keydown",event=>{
 
 // 15 · Four-step guide and selectable advanced topics
 const guideSteps=[
-  {selector:".month-nav",region:"header",highlight:"button",zh:"切换月份",en:"Switch months"},
-  {selector:".festival-nav",highlight:"button",zh:"切换节日",en:"Switch festivals"},
-  {selector:".gallery .asset-actions",highlight:"button",zh:"复制或下载原图",en:"Copy or download the original"},
-  {selector:"#batchPanel",zh:"批量下载海报",en:"Download posters in bulk"}
+  {selector:".month-nav",region:"header",highlight:"button",zh:"左右箭头切换月份",en:"Use the arrows to switch months"},
+  {selector:".festival-nav",highlight:"button",zh:"左右箭头切换节日",en:"Use the arrows to switch festivals"},
+  {selector:".gallery .asset-actions",highlight:"button",zh:"左侧复制原图，右侧下载原图",en:"The left icon copies the original. The right icon downloads it."},
+  {selector:"#batchPanel",zh:"底部面板批量下载海报",en:"Use the bottom panel to download posters in bulk"}
 ];
 const guideTopics=[
   {id:"interface",zh:"界面设置",en:"Interface settings",steps:[
-    {selector:"#language",region:"header",zh:"选择中文或英文",en:"Choose Chinese or English"},
-    {selector:"#mode",region:"header",zh:"切换浅色与深色模式",en:"Switch to light or dark mode"}
+    {selector:"#language",region:"header",zh:"地球图标切换中英文",en:"Use the globe to switch between Chinese and English"},
+    {selector:"#mode",region:"header",
+      get zh(){return state.theme==="dark"?"圆环图标开启浅色模式":"月亮图标开启深色模式"},
+      get en(){return state.theme==="dark"?"Use the circle to turn on light mode":"Use the moon to turn on dark mode"}
+    }
   ]},
   {id:"calendar",zh:"日历浏览",en:"Calendar navigation",steps:[
-    {selector:"#brandReset",region:"header",outset:3,zh:"返回今天或下一个节日",en:"Go to today or the next festival"},
-    {selector:"#monthSelect",region:"header",zh:"跳转到指定月份",en:"Jump to a specific month"},
-    {selector:".date.has",region:"header",needsEvent:true,zh:"选择带圆点的日期查看节日",en:"View festivals on marked dates"},
-    {selector:".events",scene:"multi",needsMulti:true,highlight:"button",zh:"切换当天的节日",en:"Switch festivals on the same day"}
+    {selector:"#brandReset",region:"header",outset:3,zh:"单击 Logo 返回今天或下一个节日",en:"Tap the logo to return to today or the next festival"},
+    {selector:"#monthSelect",region:"header",zh:"月份菜单直达指定月份",en:"Use the month menu to jump to any month"},
+    {selector:".date.has",region:"header",needsEvent:true,zh:"点选带圆点的日期查看节日",en:"Tap a marked date to see its festivals"},
+    {selector:".events",scene:"multi",needsMulti:true,highlight:"button",zh:"节日标签切换当天主题",en:"Use the tabs to switch festivals on the same day"}
   ]},
   {id:"editing",zh:"日历编辑与 JSON",en:"Calendar editing and JSON",steps:[
-    {selector:"#editCalendar",region:"header",zh:"开启编辑模式后选择日期",en:"Enable editing and select a date"},
-    {selector:".editor-actions",region:"modal",scene:"editor",highlight:"button",zh:"保存修改或删除节日",en:"Save changes or delete the festival"},
-    {selector:"#editToolbar",region:"header",scene:"edit",highlight:"button",zh:"导入或导出 JSON 文件",en:"Import or export a JSON file"}
+    {selector:"#editCalendar",region:"header",zh:"加号开启编辑，点选日期修改节日",en:"Use + to start editing, then pick a date"},
+    {selector:".editor-actions",region:"modal",scene:"editor",highlight:"button",zh:"左侧删除节日，右侧保存修改",en:"The left button deletes the festival. The right button saves changes."},
+    {selector:"#editToolbar",region:"header",scene:"edit",highlight:"button",zh:"左侧导入 JSON，右侧导出 JSON",en:"Use the left button to import JSON and the right one to export it"}
   ]},
   {id:"preview",zh:"海报预览",en:"Poster preview",steps:[
-    {selector:".gallery .poster",needsEvent:true,zh:"放大预览海报",en:"Enlarge a poster"},
-    {selector:".preview-stage",region:"modal",scene:"preview",needsEvent:true,highlight:"button",zh:"左右滑动或用箭头切换海报",en:"Swipe or use the arrows to browse"},
-    {selector:"#closePreview",region:"modal",scene:"preview",needsEvent:true,zh:"关闭海报预览",en:"Close the preview"}
+    {selector:".gallery .poster",needsEvent:true,zh:"点按海报放大预览",en:"Tap a poster to enlarge it"},
+    {selector:".preview-stage",region:"modal",scene:"preview",needsEvent:true,highlight:"button",zh:"左右滑动或点按箭头切换海报",en:"Swipe or use the arrows to switch posters"},
+    {selector:"#closePreview",region:"modal",scene:"preview",needsEvent:true,zh:"右上角的 × 关闭预览",en:"Use the × at the top right to close the preview"}
   ]},
   {id:"selection",zh:"海报勾选与下载",en:"Poster selection and downloads",steps:[
-    {selector:".gallery .asset-select",highlight:"input",outset:3,needsEvent:true,zh:"勾选要下载的海报",en:"Select posters to download"},
-    {selector:".gallery-tools",needsEvent:true,highlight:"button",zh:"全选本组海报或取消全选",en:"Select or deselect the whole set"},
-    {selector:".batch-select",zh:"选择批量下载范围",en:"Choose which posters to include"},
-    {selector:".batch-foot .small-action",zh:"取消所有勾选",en:"Clear all selections"}
+    {selector:".gallery .asset-select",highlight:"input",outset:3,needsEvent:true,zh:"勾选方框选择单张海报",en:"Use the checkbox to select one poster"},
+    {selector:".gallery-tools",needsEvent:true,highlight:"button",zh:"右侧按钮全选或取消全选",en:"Use the button on the right to select or deselect the whole set"},
+    {selector:".batch-select",zh:"下拉菜单选择下载范围",en:"Use the menu to choose which posters to download"},
+    {selector:".batch-foot .small-action",zh:"清空按钮取消全部勾选",en:"Use Clear selection to deselect all posters"}
   ]}
 ];
 const tour={open:false,mode:"basic",index:0,original:null,sample:null,scene:null,frame:0,advanced:[],backToBasics:false};
@@ -1413,8 +1416,9 @@ function showGuideTopics(){
     const button=btn("","btn guide-topic",action);
     button.append(el("span","",label),makeIcon("right"));
     list.append(button);
+    return button;
   }
-  addTopic(tr("基础教学","Basic guide"),showBasics);
+  addTopic(tr("基础教学","Basic guide"),showBasics).id="guideBasics";
   for(const topic of guideTopics){
     if(availableTopicSteps(topic).length)addTopic(tr(topic.zh,topic.en),()=>startGuideTopic(topic.id));
   }
@@ -1503,7 +1507,7 @@ function showWelcome(stage){
   welcome.open=true;welcome.stage=stage;$("onboard").hidden=false;$("calendarHeader").inert=true;dom.content.inert=true;
   const trigger=$("onboardTrigger"),languageHit=$("onboardLanguage");
   languageHit.hidden=stage!==1;languageHit.setAttribute("aria-label",tr("切换语言","Switch language"));
-  const message=stage===0?tr("选择界面语言","Choose a language"):tr("查看使用教学","Open the quick guide");
+  const message=stage===0?tr("点按地球图标选择语言","Tap the globe to pick a language"):tr("点按问号查看教学","Tap ? to open the guide");
   $("onboardTip").textContent=message;$("onboardTip").hidden=!languageMenu.hidden;trigger.setAttribute("aria-label",message);
   positionWelcome();requestAnimationFrame(positionWelcome);trigger.focus({preventScroll:true});
 }
